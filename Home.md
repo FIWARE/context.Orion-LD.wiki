@@ -18,11 +18,18 @@
 * It is not needed to serialise Core @context terms as the Core @context is always implicitly present. 
 
 * When expanding terms of the user vocabulary (entity types, attributes, etc. ) the user @context shall be used and not the core @context. The Core @context is defining the
-terms used by the API itself (the system) and as a result, in general, it should not be part of the user vocabulary. There is one exception though, the "location" attribute, that 
+terms used by the API itself (the system) and as a result, in general, it should not be part of the user vocabulary. There is one exception though, the "location" attribute which is defined by the @core Context. 
 
-Example:
+So if the alias "name" is used by the user it should not be mapped to "http://uri.etsi.org/ngsi-ld/name", but to 
+whatever the user has defined in the @context, for instance. 
 
-"name": "http://schema.org/name" shall take precedence over "name": "http://uri.etsi.org/ngsi-ld/name".
+```
+"name": "http://schema.org/name" 
+```
+
+and if nothing is found in the user @context, then it should be mapped to a default URI 
+
+`http://example.org/ngsi-ld/name`
 
 ### misc issues
 
