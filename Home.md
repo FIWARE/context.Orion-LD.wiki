@@ -7,9 +7,17 @@
 
 ## Design Review Meeting Notes
 
+### mongoDB Data Model
+
 * In the mongoDB documents associated to Entities it is preferred not to overload the metadata dictionary, to ensure that future compatibility with serialized NGSIv2 Entities. 
 
+* Performance-wise it could be a good idea to store the alias of attributes as that would be needed at entity rendering time. 
+
+### @context issues
+
 * It is not needed to serialise Core @context terms as the Core @context is always implicitly present. 
+
+### misc issues
 
 * s/cSourceRegistrations/csourceRegistrations/g
 
