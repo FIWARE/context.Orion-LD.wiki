@@ -13,4 +13,4 @@
 
 * s/cSourceRegistrations/csourceRegistrations/g
 
-* 
+* URNs shall be validated against the grammar defined at IETF RFC 8141: "Uniform Resource Names (URNs)".
