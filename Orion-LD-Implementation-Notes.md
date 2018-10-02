@@ -1,4 +1,8 @@
-# Orion-LD Implementation Notes 
+# Implementation Notes / Clarifications
+
+Dear developer,
+
+These implementation notes are here to help you. However, we encourage you to read the NGSI-LD specification. 
 
 ## Reference documents 
 
