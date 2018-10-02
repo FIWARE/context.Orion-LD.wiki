@@ -15,7 +15,7 @@
 
 * Performance-wise it could be a good idea to store the alias of attributes as that would be needed at Entity rendering time. 
 
-* context URL should be added as an extra field 
+* @context URL should be added as an extra field 
 
 Overall, It is important to define a good data model, otherwise interoperability scenarios will not be possible.
 
@@ -31,11 +31,11 @@ Part of the unit tests (the ones which "bother") has been disabled.
 ```
 GET /ngsi-ld/v1/entities/http://E1/attrs/A1
 ```
-The response is: That URL is not well-formed as it includes the ':' and '/' as part of a URI component and they are reserved characters. 
+The response is: That URL is not well-formed as it includes ':' and '/', which are reserved characters, as part of a URI component. 
 
 Literally from [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2), "If data for a [URI component](https://tools.ietf.org/html/rfc3986#section-3) would conflict with a reserved character's purpose as a delimiter, then the conflicting data must be percent-encoded before the URI is formed. "
 
-There should never be ambiguity because every Entity Id (represented by a URI) shall be properly encoded when incorporated as a URI component of an API URL. Thus, there could be either two cases:
+Thus, there should never be ambiguity because every Entity Id (represented by a URI) shall be properly encoded when incorporated as a URI component of an API URL (`entities/{entityId}`). Thus, there could be either two cases:
 
 ```
 /ngsi-ld/v1/entities/http%3A%2F%2FE1%2Fattrs%2FA1
@@ -46,6 +46,8 @@ or
 ```
 
 which are unambiguous. The parser will properly take care of them. 
+
+If a developer does not encode properly an Entity Id then she will never be able to retrieve her entities. 
 
 ## Default @context vs Core @context
 
@@ -59,7 +61,7 @@ A Default @context definition can be found at [https://github.com/Fiware/NGSI-LD
 
 It just takes advantage of the JSON-LD ```@vocab``` directive which allows to map, by default, terms to URIs by prefixing them. 
 
-### term to URI expansion through the @context.
+### Term to URI expansion through the @context.
 
 * It is not needed to serialise Core @context terms as the Core @context is always implicitly present. 
 
