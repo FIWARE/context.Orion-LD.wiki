@@ -21,7 +21,9 @@
 GET /ngsi-ld/v1/entities/http://E1/attrs/A1
 ```
 
-The response is: There should never be ambiguity because, as per [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2), an Entity Id (represented by a URI) should be properly encoded when incorporated to an API URL. Thus, 
+The response is: **That URI is not a valid URI!!!** 
+
+There should never be ambiguity because, as per [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2), an Entity Id (represented by a URI) should be properly encoded when incorporated to an API URL. Thus, 
 
 there could be either two cases:
 
@@ -65,7 +67,7 @@ whatever the user has defined in the @context, for instance.
 
 and if nothing is found in the user @context, then it should be mapped to a default URI 
 
-`http://example.org/ngsi-ld/name`
+```http://example.org/ngsi-ld/name```
 
 
 
