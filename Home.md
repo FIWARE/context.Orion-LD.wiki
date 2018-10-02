@@ -9,9 +9,18 @@
 
 ### mongoDB Data Model
 
-* In the mongoDB documents associated to Entities it is preferred not to overload the metadata dictionary, to ensure future compatibility with Entities serialized using NGSIv2. 
+* In the mongoDB documents associated to Entities it is preferred not to overload the metadata dictionary, to ensure future compatibility with Entities serialized using NGSIv2. In other words, alias should be used in the key-map to align with NGSIv2. 
 
 * Performance-wise it could be a good idea to store the alias of attributes as that would be needed at Entity rendering time. 
+
+* context URL should be added as an extra field 
+
+Overall, It is important to define a good data model, otherwise interoperability scenarios will not be possible.
+
+### Test issues
+
+The are modifications in existing .test but seems to be minor things that, eventually, will be re-aligned with the existing .test if this is merged sometime into Orion main code. Similar changes to align in the functional .test framework (testHarness.sh / harnessFunctions.sh).
+Part of the unit tests (the ones which "bother") has been disabled.
 
 ### URI design issues. Entity identifiers. 
 
