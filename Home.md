@@ -35,7 +35,7 @@ or
 /ngsi-ld/v1/entities/http%3A%2F%2FE1/attrs/A1
 ```
 
-which are clear. 
+which are unambiguous and the parser should take care of them. 
 
 ### Default @context vs Core @context
 
