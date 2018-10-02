@@ -78,7 +78,7 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 * _Specification gap_: What if MIME type is `application/json` and the Entity includes a ```@context``` member and no Link header is present?. 
 Should the @context just be ignored? Should it be used? Treated as a regular Entity member? Raise an error? 
 
-### MIME Type (Output payload)
+### MIME Type (Output payload). Section 6.3.6 
 
 * If the Accept header contains "application/json" but not "application/ld+json" then the response's ContentType
 shall be "application/json" and such response shall include a Link to the associated JSON-LD @context
