@@ -47,7 +47,7 @@ A Default @context definition can be found at [https://github.com/Fiware/NGSI-LD
 
 It just takes advantage of the JSON-LD ```@vocab``` directive which allows to map terms to URIs by prefixing. 
 
-### @context issues
+### @context resolution
 
 * It is not needed to serialise Core @context terms as the Core @context is always implicitly present. 
 
