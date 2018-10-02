@@ -73,15 +73,23 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 * `application/ld+json` indicates that the payload content is JSON-LD and the JSON-LD Link header, if present, shall be **ignored**. The @context shall be taken from each JSON-LD object ```@context``` member. If no `@context` member is present then an error shall be raised. See specification section **6.3.5.**  
 
-* `application/json` indicates that the payload content is JSON and the JSON-LD header shall be used to obtain the `@context`. If no Link header is present then the @context shall be the Default @context. 
+* `application/json` indicates that the payload content is JSON and the JSON-LD header shall be used to obtain the `@context`. If no Link header is present then the @context used shall be the Default @context. 
 
-* _Specification gap_: What if MIME type is `application/json` and the Entity includes a ```@context``` member?. Should it be just ignored? Treated as a regular entity member? Raise an error? 
+* _Specification gap_: What if MIME type is `application/json` and the Entity includes a ```@context``` member and no Link header is present?. 
+Should the @context just be ignored? Should it be used? Treated as a regular Entity member? Raise an error? 
 
-### Term to URI Expansion Rules
+### MIME Type (Output payload)
 
+* If the Accept header contains "application/json" but not "application/ld+json" then the response's ContentType
+shall be "application/json" and such response shall include a Link to the associated JSON-LD @context
+* If the Accept header contains "application/ld+json", then the output payload provided by the HTTP response
+shall include the corresponding JSON-LD @context.
 
+### Term to URI Expansion Rules (GET, DELETE operations)
 
-### misc issues
+In GET or DELETE operations the term to URI expansion shall be performed using the JSON-LD @context referenced by the JSON-LD Link header.  
+
+### Misc issues found
 
 * s/cSourceRegistrations/csourceRegistrations/g
 
