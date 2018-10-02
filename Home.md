@@ -69,7 +69,11 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 ```http://example.org/ngsi-ld/name```
 
+### MIME Types and Link Header
 
+* `application/ld+json` indicates that the payload content is JSON-LD and the JSON-LD Link header, if present, shall be ignored. The @context shall be taken from the JSON object ```@context``` member. If no `@context` member is present then the Default @context shall be used. 
+
+* `application/json` indicates that the payload content is JSON and the JSON-LD header shall be used to obtain the `@context`. If a `@context` is present as member of an Entity then it shall result in a BadRequestData error. 
 
 ### misc issues
 
