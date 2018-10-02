@@ -29,12 +29,11 @@ Part of the unit tests (the ones which "bother") has been disabled.
 ```
 GET /ngsi-ld/v1/entities/http://E1/attrs/A1
 ```
+The response is: That URL is not well-formed as it includes the ':' and '/' as part of a URI component and they are reserved characters. 
 
-The response is: **That URI is not a valid URI!!!** 
+Literally from [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2), "If data for a [URI component](https://tools.ietf.org/html/rfc3986#section-3) would conflict with a reserved character's purpose as a delimiter, then the conflicting data must be percent-encoded before the URI is formed. "
 
-There should never be ambiguity because, as per [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2), an Entity Id (represented by a URI) should be properly encoded when incorporated to an API URL. Thus, 
-
-there could be either two cases:
+There should never be ambiguity because every Entity Id (represented by a URI) shall be properly encoded when incorporated as a URI component of an API URL. Thus, there could be either two cases:
 
 ```
 /ngsi-ld/v1/entities/http%3A%2F%2FE1%2Fattrs%2FA1
@@ -44,7 +43,7 @@ or
 /ngsi-ld/v1/entities/http%3A%2F%2FE1/attrs/A1
 ```
 
-which are unambiguous and the parser should take care of them. 
+which are unambiguous. The parser will properly take care of them. 
 
 ## Default @context vs Core @context
 
