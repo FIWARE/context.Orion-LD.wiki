@@ -35,6 +35,18 @@ or
 
 which are clear. 
 
+### Default @context vs Core @context
+
+* The [Core @context](https://forge.etsi.org/gitlab/NGSI-LD/NGSI-LD/raw/master/coreContext/ngsi-ld-core-context.json) defines the API terms i.e. the vocabulary used by the API itself. The terms defined by the Core @context cannot be redefined by any user @context, i.e. any redefinition attempt shall be ignored. 
+
+* The Default @context includes the Core @context and just maps any term to a URI of the form 
+
+```http://example.org/ngsi-ld/{term}```
+
+A Default @context definition can be found at [https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld](https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld)
+
+It just takes advantage of the JSON-LD ```@vocab``` directive which allows to map terms to URIs by prefixing. 
+
 ### @context issues
 
 * It is not needed to serialise Core @context terms as the Core @context is always implicitly present. 
@@ -55,15 +67,7 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 `http://example.org/ngsi-ld/name`
 
-### Default @context vs Core @context
 
-* The Core @context defines the API terms i.e. the vocabulary used by the API itself. The terms defined by the Core @context cannot be redefined by any user @context, i.e. any redefinition shall be ignored. 
-
-* The Default @context includes the Core @context and just maps any term to a URI of the form 
-
-```http://example.org/ngsi-ld/{term}```
-
-A Default @context can be found at [https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld](https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld)
 
 ### misc issues
 
