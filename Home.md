@@ -55,25 +55,25 @@ which are unambiguous. The parser will properly take care of them.
 
 A Default @context definition can be found at [https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld](https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld)
 
-It just takes advantage of the JSON-LD ```@vocab``` directive which allows to map terms to URIs by prefixing. 
+It just takes advantage of the JSON-LD ```@vocab``` directive which allows to map, by default, terms to URIs by prefixing them. 
 
 ### @context resolution
 
 * It is not needed to serialise Core @context terms as the Core @context is always implicitly present. 
 
-* When expanding terms of the user vocabulary (Entity Types, Attributes, etc. ) the user @context shall be used and not the core @context. The Core @context is defining the
-terms used by the API itself (the system) and as a result, in general, it should not be part of the user vocabulary. 
+* When expanding terms of the user vocabulary (Entity Types, Attributes, etc. ) the user @context shall be used and not the Core @context. The Core @context is defining the terms used by the API itself (system-defined terms). 
 
-* The only exception is the "location" attribute which is defined by the @core Context. 
+* The only exception is the "location" Attribute which is defined by the @core Context and used as a regular Entity Attribute. 
 
-So if the alias "name" is used by the user it **should not** be mapped to "http://uri.etsi.org/ngsi-ld/name", but to 
-whatever the user has defined in the @context, for instance. 
+Example:
+
+If the alias "name" is used for an attribute it **should not** be mapped to "http://uri.etsi.org/ngsi-ld/name", but to whatever the user has defined in the @context, for instance. 
 
 ```
 "name": "http://schema.org/name" 
 ```
 
-and if nothing is found in the user @context, then it should be mapped to a default URI 
+and if nothing is found in the user @context, then it should be mapped to a default URI (as per the Default @context). 
 
 ```http://example.org/ngsi-ld/name```
 
