@@ -57,7 +57,7 @@ A Default @context definition can be found at [https://github.com/Fiware/NGSI-LD
 
 It just takes advantage of the JSON-LD ```@vocab``` directive which allows to map, by default, terms to URIs by prefixing them. 
 
-### @context resolution
+### term to URI expansion through the @context.
 
 * It is not needed to serialise Core @context terms as the Core @context is always implicitly present. 
 
@@ -77,23 +77,24 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 ```http://example.org/ngsi-ld/name```
 
-### Term to URI Expansion Rules (GET, DELETE operations)
+* In GET or DELETE operations the term to URI expansion shall be performed using the JSON-LD @context referenced by the JSON-LD Link header.  
 
-In GET or DELETE operations the term to URI expansion shall be performed using the JSON-LD @context referenced by the JSON-LD Link header.  
+## @context Resolution. 
 
-## MIME Types and Link Header
+* If the request verb is POST or PATCH and the Content-Type header is "application/ld+json", then the
+associated @context shall be obtained from the input payload itself. If no @context can be obtained from the
+input payload, then an HTTP error response of type **BadRequestData** shall be raised. 
 
-* `application/ld+json` indicates that the payload content is JSON-LD and the JSON-LD Link header, if present, shall be **ignored**. The @context shall be taken from each JSON-LD object ```@context``` member. If no `@context` member is present then an error shall be raised. See specification section **6.3.5.**  
+* If the request verb is POST or PATCH and the Content-Type header is "application/json", then the @context
+shall be obtained from a Link header as mandated by JSON-LD [2], clause 6.8. In the absence of such Link
+header, then the "@context" shall be the Default @context. 
 
-* `application/json` indicates that the payload content is JSON and the JSON-LD header shall be used to obtain the `@context`. If no Link header is present then the @context used shall be the Default @context. 
-
-* _Specification gap_: What if MIME type is `application/json` and the Entity includes a ```@context``` member and no Link header is present?. 
-Should the @context just be ignored? Should it be used? Treated as a regular Entity member? Raise an error? 
+* _Specification gap_: What if MIME type is `application/json` and the Entity includes a `@context` member and no `Link` header is present?._ An error shall be raised indicating that MIME type shall be 'application/ld+json'_.
 
 ### MIME Type (Output payload). Section 6.3.6 
 
 * If the Accept header contains "application/json" but not "application/ld+json" then the response's ContentType
-shall be "application/json" and such response shall include a Link to the associated JSON-LD @context
+shall be "application/json" and such response shall include a Link to the associated JSON-LD @context.
 * If the Accept header contains "application/ld+json", then the output payload provided by the HTTP response
 shall include the corresponding JSON-LD @context.
 
@@ -103,16 +104,3 @@ shall include the corresponding JSON-LD @context.
 
 * URNs shall be validated against the grammar defined at IETF RFC 8141: "Uniform Resource Names (URNs)".
 
-## Fermín's raw notes on September 27th 2018 audio
-
-* Current functionality in the reviewed PR covers basically entity creation plus retrieval of context documents (including several levels of indirection?)
-* A review of the functional tests (news and old) is done. There wasn't time to review the code parts :(
-* A cache of context is hold in memory (not sure of having understanding this correctly... I could be wrong)
-* Types and attributes in NGSI are identified by URI+alias. URI can be a URL or a URN.
-* Entity IDs are URI
-* URI syntax is check by the own code (i.e. no extra lib for that)
-* Concerns about how the current data model ("entities" collection in MongoDB) is used. The most important concerns are: 1) alias should be used in the key-map to align with NGSIv2, 2) context URL should be added as an extra field, 3) metadata should not be overloaded to store alias (would break NGSIv2 compatibility). It is important to define a good data model, otherwise interoperability scenarios will not be possible.
-* One of the function tests (0000_ngsild/ngsild_url_parse.test) is a good summary of all the URL requests patterns that JSON-LD  support. Note that some pieces of the URL can be URL in sequence.
-* Fermín thinks that the URL routing currently implemented in Orion could cope with the above case with small changes. He will try to confirm/discard it with a real test in the code.
-* The are modifications in existing .test but seems to be minor things that, eventually, will be re-aligned with the existing .test if this is merged sometime into Orion main code. Similar changes to align in the functional .test framework (testHarness.sh / harnessFunctions.sh).
-* Part of the unit tests (the ones which "bother") has been disabled.
