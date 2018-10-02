@@ -21,7 +21,7 @@
 GET /ngsi-ld/v1/entities/http://E1/attrs/A1
 ```
 
-The response is: There should never be ambiguity because as per [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2) the Entity Id (represented by a URI) should be properly encoded. Thus, 
+The response is: There should never be ambiguity because, as per [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2), an Entity Id (represented by a URI) should be properly encoded when incorporated to an API URL. Thus, 
 
 there could be either two cases:
 
