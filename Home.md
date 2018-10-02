@@ -61,7 +61,7 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 * The Default @context includes the Core @context and just maps any term to a URI of the form 
 
-```http://example.org/ngsi-ld/{term}````
+```http://example.org/ngsi-ld/{term}```
 
 A Default @context can be found at [https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld](https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/defaultContext.jsonld)
 
