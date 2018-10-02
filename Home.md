@@ -22,7 +22,7 @@ Overall, It is important to define a good data model, otherwise interoperability
 The are modifications in existing .test but seems to be minor things that, eventually, will be re-aligned with the existing .test if this is merged sometime into Orion main code. Similar changes to align in the functional .test framework (testHarness.sh / harnessFunctions.sh).
 Part of the unit tests (the ones which "bother") has been disabled.
 
-### URI design issues. Entity identifiers. 
+## URI design issues. Entity identifiers. 
 
 * Is there ambiguity in the following API URI?
 
@@ -46,7 +46,7 @@ or
 
 which are unambiguous and the parser should take care of them. 
 
-### Default @context vs Core @context
+## Default @context vs Core @context
 
 * The [Core @context](https://forge.etsi.org/gitlab/NGSI-LD/NGSI-LD/raw/master/coreContext/ngsi-ld-core-context.json) defines the API terms i.e. the vocabulary used by the API itself. The terms defined by the Core @context cannot be redefined by any user @context, i.e. any redefinition attempt shall be ignored. 
 
@@ -78,7 +78,11 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 ```http://example.org/ngsi-ld/name```
 
-### MIME Types and Link Header
+### Term to URI Expansion Rules (GET, DELETE operations)
+
+In GET or DELETE operations the term to URI expansion shall be performed using the JSON-LD @context referenced by the JSON-LD Link header.  
+
+## MIME Types and Link Header
 
 * `application/ld+json` indicates that the payload content is JSON-LD and the JSON-LD Link header, if present, shall be **ignored**. The @context shall be taken from each JSON-LD object ```@context``` member. If no `@context` member is present then an error shall be raised. See specification section **6.3.5.**  
 
@@ -93,10 +97,6 @@ Should the @context just be ignored? Should it be used? Treated as a regular Ent
 shall be "application/json" and such response shall include a Link to the associated JSON-LD @context
 * If the Accept header contains "application/ld+json", then the output payload provided by the HTTP response
 shall include the corresponding JSON-LD @context.
-
-### Term to URI Expansion Rules (GET, DELETE operations)
-
-In GET or DELETE operations the term to URI expansion shall be performed using the JSON-LD @context referenced by the JSON-LD Link header.  
 
 ### Misc issues found
 
