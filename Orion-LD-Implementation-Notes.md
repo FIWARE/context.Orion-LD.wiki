@@ -7,6 +7,8 @@
 
 ## Design Review Meeting Notes
 
+[Fermin Notes](Fermin's-raw-notes)
+
 ### mongoDB Data Model
 
 * In the mongoDB documents associated to Entities it is preferred not to overload the metadata dictionary, to ensure future compatibility with Entities serialized using NGSIv2. In other words, alias should be used in the key-map to align with NGSIv2. 
