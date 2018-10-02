@@ -9,9 +9,32 @@
 
 ### mongoDB Data Model
 
-* In the mongoDB documents associated to Entities it is preferred not to overload the metadata dictionary, to ensure that future compatibility with serialized NGSIv2 Entities. 
+* In the mongoDB documents associated to Entities it is preferred not to overload the metadata dictionary, to ensure future compatibility with Entities serialized using NGSIv2. 
 
-* Performance-wise it could be a good idea to store the alias of attributes as that would be needed at entity rendering time. 
+* Performance-wise it could be a good idea to store the alias of attributes as that would be needed at Entity rendering time. 
+
+### URI design issues. Entity identifiers. 
+
+* Is there ambiguity in the following API URI?
+
+```
+GET /ngsi-ld/v1/entities/http://E1/attrs/A1
+```
+
+The response is: There should never be ambiguity because as per [RFC 3986](https://tools.ietf.org/html/rfc3986#section-2.2) the Entity Id (represented by a URI) should be properly encoded. Thus, 
+
+there could be either two cases:
+
+```
+/ngsi-ld/v1/entities/http%3A%2F%2FE1%2Fattrs%2FA1
+```
+or
+```
+/ngsi-ld/v1/entities/http%3A%2F%2FE1/attrs/A1
+```
+
+which are clear. 
+
 
 ### @context issues
 
