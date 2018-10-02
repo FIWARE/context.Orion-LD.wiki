@@ -77,6 +77,10 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 * _Specification gap_: What if MIME type is `application/json` and the Entity includes a ```@context``` member?. Should it be just ignored? Treated as a regular entity member? Raise an error? 
 
+### Term to URI Expansion Rules
+
+
+
 ### misc issues
 
 * s/cSourceRegistrations/csourceRegistrations/g
