@@ -27,7 +27,7 @@ The best way it allows you to do the query later ... while keeping consistency i
 3. Everything about URI Expansion might be covered but I would still want to have a simple list of order as of how to find the expansions, e.g.:   
 
 3.1. First lookup the Attribute name / Type Name / nested Properties of Properties (former metadata), etc.) in the user Context. If found there, expand. If not: 
-3.2. Use the default expansion {term} -> http://example.org/ngsi-ld/{term}
+3.2. Use the default expansion ```{term} -> http://example.org/ngsi-ld/default/{term}```
 3.3. Exceptions:
 
 A/ 'location'
