@@ -26,16 +26,13 @@ The best way it allows you to do the query later ... while keeping consistency i
 
 3. Everything about URI Expansion might be covered but I would still want to have a simple list of order as of how to find the expansions, e.g.:   
 
-3.1. First lookup the name in the Core Context. If found there, don't expand
+3.1. First lookup the Attribute name / Type Name / nested Properties of Properties (former metadata), etc.) in the user Context. If found there, expand. If not: 
+3.2. Use the default expansion {term} -> http://example.org/ngsi-ld/{term}
+3.3. Exceptions:
 
-3.2. Look up the name in the user context, if found, expand
+A/ 'location'
+B/ 'observationSpace'
+C/ 'operationSpace' 
 
-3.3. Use the default expansion {term} -> http://example.org/ngsi-ld/{term}
+3.4 For the rest of well-known API terms which are not Attributes ("Property", "Relationship", "value", "object", etc.) do not expand.
 
-3.4. Exceptions:
-
-4.1) 'location'
-4.2) 'observationSpace'
-4.3) 'operationSpace' 
-
-Something like that, that clearly defines how to implement without too many words
