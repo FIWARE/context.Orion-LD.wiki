@@ -26,13 +26,13 @@ The best way it allows you to do the query later ... while keeping consistency i
 
 3. Everything about URI Expansion might be covered but I would still want to have a simple list of order as of how to find the expansions, e.g.:   
 
-1. First lookup the name in the Core Context. If found there, don't expand
+3.1. First lookup the name in the Core Context. If found there, don't expand
 
-2. Look up the name in the user context, if found, expand
+3.2. Look up the name in the user context, if found, expand
 
-3. Use the default expansion {term} -> http://example.org/ngsi-ld/{term}
+3.3. Use the default expansion {term} -> http://example.org/ngsi-ld/{term}
 
-4. Exceptions:
+3.4. Exceptions:
 
 4.1) 'location'
 4.2) 'observationSpace'
