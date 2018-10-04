@@ -31,7 +31,9 @@ The best way it allows you to do the query later ... while keeping consistency i
 3.3. Exceptions:
 
 A/ 'location'
+
 B/ 'observationSpace'
+
 C/ 'operationSpace' 
 
 3.4 For the rest of well-known API terms which are not Attributes ("Property", "Relationship", "value", "object", etc.) do not expand.
