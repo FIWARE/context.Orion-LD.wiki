@@ -13,3 +13,29 @@ For the time being I would suggest you deal only with JSON-LD content, but in an
 * As per our discussion yesterday the resulting location header should have percent-encoded the entity id i.e. it should  be
 
 Location: /ngsi-ld/v1/entities/http%3A%2F%2Fa.b.c%2Fentity%2FE3
+
+## FAQ
+
+1. Is it ld+json or json+ld? Never seen ld+json before ...
+
+https://www.w3.org/TR/json-ld/#iana-considerations
+
+2. About the uri encoding of the entity id ...   What do I store in mongo?  URI-encoded as it comes or should I replace %xxxx to ASCII ?
+
+The best way it allows you to do the query later ... while keeping consistency i.e. in the JSON body the id should appear as it is, i.e. not percent-encoded. 
+
+3. Everything about URI Expansion might be covered but I would still want to have a simple list of order as of how to find the expansions, e.g.:   
+
+1. First lookup the name in the Core Context. If found there, don't expand
+
+2. Look up the name in the user context, if found, expand
+
+3. Use the default expansion {term} -> http://example.org/ngsi-ld/{term}
+
+4. Exceptions:
+
+4.1) 'location'
+4.2) 'observationSpace'
+4.3) 'operationSpace' 
+
+Something like that, that clearly defines how to implement without too many words
