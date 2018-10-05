@@ -1,4 +1,4 @@
-== Origina datamodel ==
+## Origina datamodel
 
 From Orion's official documentation at https://fiware-orion.readthedocs.io/en/master/admin/database_model/index.html#entities-collection:
 
@@ -54,7 +54,7 @@ From Orion's official documentation at https://fiware-orion.readthedocs.io/en/ma
  }
 ```
 
-== 1st iteration ==
+## 1st iteration
 
 Use `type` and `attrs.<name>` for the alias to keep compatibility with NGSIv2. Add an additional field (`typeContext` and `context`) to keep extra info (an URL?) related with NGSI-LD. Please edit the document below in order to provide right examples for these fields.
 
