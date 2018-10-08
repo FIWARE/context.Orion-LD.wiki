@@ -15,10 +15,11 @@ This FAQ compilation is intended to clarify NGSI-LD specification by providing a
 
 * Q: How geo-location is represented? 
 * R: See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L18
+In essence a `GeoProperty` plus GeoJSON.  
 
 * Q: How DateTime is represented?
 * R: See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L44
-In essence a `GeoProperty` plus GeoJSON.  
+See also [Supporting-DateTime](Supporting-DateTime)
 
 * Q: Is `application/json` supported as MIME type?
 * R: Yes, indeed. However, the `@context` has to be externally provided, or no `@context`. In that case Entities will be under the Default `@context`. See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L18 
