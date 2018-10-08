@@ -1,7 +1,7 @@
 This FAQ compilation is intended to clarify NGSI-LD specification by providing answers to common questions that implementors may have.
 
 * Q: Could you give me some examples of NGSI-LD payloads? 
-* R: See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L16
+* R: See [https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L16](this test)
 
 * Q: What is a Property of a Property / Relationship? 
 * R: It is similar to NGSIv2 metadata. See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_test.js#L132
