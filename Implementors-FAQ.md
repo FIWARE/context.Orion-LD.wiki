@@ -19,6 +19,7 @@ In essence a `GeoProperty` plus GeoJSON.
 
 * Q: How DateTime is represented?
 * R: See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L44
+
 See also [Supporting-DateTime](Supporting-DateTime)
 
 * Q: Is `application/json` supported as MIME type?
