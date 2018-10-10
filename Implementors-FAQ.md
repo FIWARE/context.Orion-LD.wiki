@@ -1,4 +1,15 @@
-This FAQ compilation is intended to clarify NGSI-LD specification by providing answers to common questions that implementors may have.
+This FAQ compilation is intended to clarify NGSI-LD specification by providing answers to common questions that implementors may have. Also it can help users of the API to solve their doubts. 
+
+* Q: What are the main (essential) differences between NGSI v2 and NGSI-LD?
+  * R: The following:
+    * The underlying Data Model is the Property Graph Data Model. [Here](https://github.com/Fiware/NGSI-LD_Wrapper/blob/master/doc/instantiation.png) you can see an example. 
+    * Entity Ids shall be URIs (URLs or URNs)
+    * The `metadata` dictionary disappears. Metadata are represented by Properties of Properties. 
+    * There is some `metadata` standardised (`unitCode`, `observedAt`, ...)
+    * There is a new type of Attribute `Relationship` intended to link one Entity to another Entity. That is done through the `object` member. 
+    * Geospatial properties are represented using the Attribute type `GeoProperty`. 
+    * The `type` of Attributes can only be  `Property`, `Relationship` or `GeoProperty`. 
+    * A JSON-LD `@context` (a hash mapping names to URIs) can be added to Entities to provide Fully Qualified Names (URIs) associated to terms.  
 
 * Q: Could you give me some examples of NGSI-LD payloads? 
   * R: See [this test](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L16)
