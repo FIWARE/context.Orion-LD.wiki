@@ -5,7 +5,7 @@ This FAQ compilation is intended to clarify NGSI-LD specification by providing a
     * The underlying Data Model is the Property Graph Data Model. [Here](https://github.com/Fiware/NGSI-LD_Wrapper/blob/master/doc/instantiation.png) you can see an example. 
     * Entity Ids shall be URIs (URLs or URNs)
     * The `metadata` dictionary disappears. Metadata are represented by Properties of Properties. 
-    * There is some `metadata` standardised (`unitCode`, `observedAt`, ...)
+    * There is some "metadata" standardised (`unitCode`, `observedAt`, ...)
     * There is a new type of Attribute `Relationship` intended to link one Entity to another Entity. That is done through the `object` member. 
     * Geospatial properties are represented using the Attribute type `GeoProperty`. 
     * The `type` of Attributes can only be  `Property`, `Relationship` or `GeoProperty`. 
