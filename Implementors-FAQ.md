@@ -15,7 +15,7 @@ This FAQ compilation is intended to clarify NGSI-LD specification by providing a
 * Q: Could you give me some examples of NGSI-LD payloads? 
   * R: See [this test](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L16)
 
-* Could you give me some examples of of JSON-LD @context?
+* Could you give me some examples of a JSON-LD @context?
   * R: Yes, [here](https://github.com/Fiware/NGSI-LD_Tests/blob/master/ldContext/testContext.jsonld) you can find one. 
 
 * Q: What is a Property of a Property / Relationship? 
