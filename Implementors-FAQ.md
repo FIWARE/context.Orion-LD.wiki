@@ -11,22 +11,25 @@ This FAQ compilation is intended to clarify NGSI-LD specification by providing a
   * R: Yes, but only one or two levels could make sense in a real world scenario. 
 
 * Q: What is `observedAt`?
-  * R: It is the timestamp associated to a Property or Relationship. See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_test.js#L88 . In NGSIv2 it was usually specified using the `timestamp` metadata member. 
+  * R: It is the timestamp associated to a Property or Relationship. See [this test](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_test.js#L88). In NGSI v2 it was usually specified using the `timestamp` metadata member. 
 
 * Q: How geo-location is represented? 
-  * R: See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L18
-In essence a `GeoProperty` plus GeoJSON.  
+  * R: See [this example](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L18)
+In essence an Attribute of type `GeoProperty` plus GeoJSON.  
 
 * Q: How DateTime is represented?
-  * R: See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L44
+  * R: [See this example](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L44)
 
-See also [Supporting-DateTime](Supporting-DateTime)
+  For more details, see also [Supporting-DateTime](Supporting-DateTime)
 
 * Q: Is `application/json` supported as MIME type?
-  * R: Yes, indeed. However, the `@context` has to be externally provided, or no `@context`. In that case Entities will be under the Default `@context`. See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L18 
+  * R: Yes, indeed. However, the `@context` has to be externally provided, or no `@context`. In the latter case Entities will be under the Default `@context`. You can see an example [here](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L18)
 
 * Q: What is the JSON-LD Link header?
-  * R: 
+  * R: It is a standard HTTP Link Header intended to provide a @context in two scenarios: A/ when `application/json` is used as MIME type. B/ in GET and DELETE operations to specify what is the @context to be used for mapping types or attribute names to Fully Qualified Names (URIs). 
+
+* Q: Could you put an example of a JSON-LD HTTP Link Header?
+  * R: You can see it [here](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextConsumption/query_entities_with_ld_context_test.js#L13)
 
 * Q: Is the @context mandatory?
   * R: For JSON-LD content, yes. (`application/ld+json`). 
@@ -35,7 +38,7 @@ See also [Supporting-DateTime](Supporting-DateTime)
   * R:
 
 * Q: What happens if an Entity Id is a URL?
-  * R: Nothing. Entity Ids have to be encoded. 
+  * R: Nothing. Entity Ids have to be encoded. Se more details here []. 
 
 * Q: Where I can find the default @context?
-  * R: https://fiware.github.io/NGSI-LD_Tests/ldContext/defaultContext.jsonld
+  * R: https://forge.etsi.org/gitlab/NGSI-LD/NGSI-LD/raw/master/defaultContext/defaultContext.jsonld
