@@ -4,7 +4,7 @@ This FAQ compilation is intended to clarify NGSI-LD specification by providing a
   * R: See [this test](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_with_ldcontext_test.js#L16)
 
 * Q: What is a Property of a Property / Relationship? 
-  * R: It is similar to NGSIv2 metadata. See https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_test.js#L132
+  * R: It is similar to NGSIv2 metadata. [In this test](https://github.com/Fiware/NGSI-LD_Tests/blob/master/contextProvision/create_entity_test.js#L132)
 'P1_P1' is a Property of 'P1'. 
 
 * Q: Property and Relationship can be arbitrarily nested? 
