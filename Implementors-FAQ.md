@@ -54,8 +54,11 @@ In essence an Attribute of type `GeoProperty` plus GeoJSON.
 * Q: How terms are mapped to URIs?. Please explain the logic behind it. 
   * R:
 
-* Q: What happens if an Entity Id is a URL?
-  * R: Nothing. Entity Ids have to be percent encoded as mandated by IETF specifications. Se more details [here](Orion-LD-Implementation-Notes#uri-design-issues-entity-identifiers). 
+* Q: What happens if an Entity Id is a URL and I use it in a resource `/entities/{entityId}`?
+  * R: Nothing. Entity Ids have to be percent encoded as mandated by IETF specifications. See more details [here](Orion-LD-Implementation-Notes#uri-design-issues-entity-identifiers). 
 
-* Q: Where I can find the default @context?
+* Q: Where I can find the Default @context?
   * R: [Here](https://forge.etsi.org/gitlab/NGSI-LD/NGSI-LD/raw/master/defaultContext/defaultContext.jsonld)
+
+* Q: What is the difference between the Core @context and the Default @context?
+  * R: See [this link](Orion-LD-Implementation-Notes#default-context-vs-core-context)
