@@ -87,6 +87,22 @@ and if nothing is found in the user @context, then it should be mapped to a defa
 
 * In GET or DELETE operations the term to URI expansion shall be performed using the JSON-LD @context referenced by the JSON-LD Link header.  
 
+## Orion @context servicing requests
+
+* Implement GET	/ngsi-ld/ex/v1/contexts/$(uriEncode(entity-id>))
+* Look up entity-id and give back @context from the entity.
+* If @context value is string or vector, add Core Context and vocab context (Default URL) before returning
+* If @context value is object, return the "simple" key-value list
+  - What about contexts not invented/serviced by orionld, like the core context (orionld has them in its context-cache and could easily serve them)
+  GET /ngsi-ld/ex/v1/contexts/$(uriEncode(URL-TO-EXTERNAL-CONTEXT)) ?
+
+o task/26.orionld-user-context-includes-builtin-context
+  If a user context contains the Core Context or the Vocab-Default-URL Context,	silently disable it from User context and treat as Core/vocab contexts, as always.
+  [ A new	field: 'bool enabled' needed in the struct OrionldContext ]
+  When the context is served (GET /ngsi-ld/ex/v1/contexts/XXX), the new field 'bool enabled' is	ignored	and all	of the original	context is returned.
+  - But, in "task/25.orionld-context-servicing" we have	already stated that the Core/Vocab contexts have to be added before returning ...
+    Might be better to simply remove the Core/Vocab contexts from the User context ...
+
 ## @context Resolution. 
 
 * If the request verb is POST or PATCH and the Content-Type header is "application/ld+json", then the
