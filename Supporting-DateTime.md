@@ -29,7 +29,7 @@ Or B/The type is provided in the @context. It could be inline or it could be ins
       },
       '@context': ['https://forge.etsi.org/gitlab/NGSI-LD/NGSI-LD/raw/master/coreContext/ngsi-ld-core-context.json', {
           'P1': {
-             '@type': 'DateTime'
+             '@type': 'DateTime',
              '@id': 'http://example.org/test/P1'
           } 
       }],
