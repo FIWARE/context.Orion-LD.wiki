@@ -1,4 +1,4 @@
-`TemporalProperty` is not allowed for user terms. So for specifying a Property which represents a DateTime there are two different options. 
+`TemporalProperty` is not allowed for user terms. Thus, for specifying a Property which represents a DateTime there are two different options. 
 
 A/ The type is provided inline. 
 
