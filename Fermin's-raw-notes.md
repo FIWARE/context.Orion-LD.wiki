@@ -12,7 +12,7 @@
 * The are modifications in existing .test but seems to be minor things that, eventually, will be re-aligned with the existing .test if this is merged sometime into Orion main code. Similar changes to align in the functional .test framework (testHarness.sh / harnessFunctions.sh).
 * Part of the unit tests (the ones which "bother") has been disabled.
 
-## Fermín's raw notes on Octover 2nd 2018 audio
+## Fermín's raw notes on October 2nd 2018 audio
 
 * This time we focus on code parts of Orion LD PR #2
 * Some doubts on how URL coding/encoding works in Orion utilization scenarios. We need to check and do a test with a) URLs with slashes, b) URL with coded slashed, and see how it looks like at: 1) what curl sends (using nc as receiver), 2) tcpdump on the wire, 3) first entry point in Orion (i.e. microhttpd callback)
