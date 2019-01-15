@@ -10,7 +10,7 @@ A/ The type is provided inline.
         'type': 'Property',
         'value': {
           '@type': 'DateTime',
-          '@value': '2018-12-04T12:00:00'
+          '@value': '2018-12-04T12:00:00Z'
         }
       },
       '@context': ['https://fiware.github.io/NGSI-LD_Tests/ldContext/testFullContext.jsonld']
@@ -25,9 +25,9 @@ Or B/The type is provided in the @context. It could be inline or it could be ins
       'type': 'T',
       'P1': {
         'type': 'Property',
-        'value': '2018-12-04T12:00:00'
+        'value': '2018-12-04T12:00:00Z'
       },
-      '@context': ['https://forge.etsi.org/gitlab/NGSI-LD/NGSI-LD/raw/master/coreContext/ngsi-ld-core-context.json', {
+      '@context': ['http://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld', {
           'P1': {
              '@type': 'DateTime',
              '@id': 'http://example.org/test/P1'
