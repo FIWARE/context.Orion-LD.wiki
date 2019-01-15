@@ -55,7 +55,7 @@ If a developer does not encode properly an Entity Id then she will never be able
 
 ## Default @context vs Core @context
 
-* The [Core @context](https://forge.etsi.org/gitlab/NGSI-LD/NGSI-LD/raw/master/coreContext/ngsi-ld-core-context.json) defines the API terms i.e. the vocabulary used by the API itself. The terms defined by the Core @context cannot be redefined by any user @context, i.e. any redefinition attempt shall be ignored. 
+* The [Core @context](http://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld) defines the API terms i.e. the vocabulary used by the API itself. The terms defined by the Core @context cannot be redefined by any user @context, i.e. any redefinition attempt shall be ignored. 
 
 * The Default @context includes the Core @context and just maps any term to a URI of the form 
 
